@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Narmada | March 10</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --accent: #ff007f; --glow: #7a00ff; --glass: rgba(255, 255, 255, 0.05); }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            background: #050505; 
+            color: #fff; 
+            font-family: 'Poppins', sans-serif; 
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Animated Background Particles */
+        #bg-canvas { position: fixed; top: 0; left: 0; z-index: -1; }
+
+        .container { width: 90%; max-width: 600px; text-align: center; z-index: 10; }
+
+        /* Timer Styling */
+        .timer-wrap { display: flex; justify-content: center; gap: 10px; margin-bottom: 20px; }
+        .unit { background: var(--glass); padding: 10px; border-radius: 12px; min-width: 65px; border: 1px solid rgba(255,255,255,0.1); }
+        .unit span { display: block; font-size: 1.4rem; font-weight: 600; color: var(--accent); }
+        .label { font-size: 0.6rem; color: #888; text-transform: uppercase; }
+
+        .card {
+            background: rgba(15, 15, 15, 0.7);
+            backdrop-filter: blur(25px);
+            padding: 40px;
+            border-radius: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+        }
+
+        h1 { font-family: 'Dancing Script', cursive; font-size: 3.8rem; margin: 10px 0; background: linear-gradient(to right, #ff007f, #7a00ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        .personal-note { 
+            font-size: 1.1rem; line-height: 1.8; color: #ddd; margin: 20px 0; 
+            display: none; animation: fadeIn 2s forwards;
+        }
+
+        .highlight { color: var(--accent); font-weight: 600; }
+
+        .btn-surprise {
+            background: linear-gradient(45deg, #ff007f, #7a00ff);
+            color: white; border: none; padding: 18px 40px; border-radius: 50px;
+            font-size: 1rem; font-weight: 600; cursor: pointer; transition: 0.3s;
+            box-shadow: 0 10px 20px rgba(255, 0, 127, 0.3);
+        }
+        .btn-surprise:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(255, 0, 127, 0.5); }
+
+        /* Mini Game Styles */
+        #game-section { display: none; margin-top: 30px; }
+        .game-box { height: 180px; background: rgba(0,0,0,0.3); border-radius: 20px; position: relative; overflow: hidden; border: 1px dashed #444; }
+        .memory-heart { position: absolute; font-size: 20px; cursor: pointer; filter: drop-shadow(0 0 5px var(--accent)); }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+
+    <div class="container">
+        <div class="timer-wrap" id="timer">
+            <div class="unit"><span id="h">00</span><div class="label">Hours</div></div>
+            <div class="unit"><span id="m">00</span><div class="label">Mins</div></div>
+            <div class="unit"><span id="s">00</span><div class="label">Secs</div></div>
+        </div>
+
+        <div class="card">
+            <p style="letter-spacing: 4px; font-size: 0.7rem; color: #7a00ff;">A SPECIAL MESSAGE FOR</p>
+            <h1 id="main-name">Narmada</h1>
+            
+            <p id="intro">There's something I need to tell you...</p>
+
+            <div id="wish-content" class="personal-note">
+                "Happy Birthday <span class="highlight">Narmada, my dearest best friend</span>. I am so lucky to have you as a friend. 
+                Even though I'm not there to wish you properly, you are the one and only friend in my life. 
+                We might not have many photos, but you own the most important place in my memories."
+            </div>
+
+            <button class="btn-surprise" id="actionBtn" onclick="startCelebration()">TAKE SURPRISE ✨</button>
+
+            <div id="game-section">
+                <p style="font-size: 0.8rem; margin-bottom: 10px;">Tap the hearts to unlock our bond!</p>
+                <div class="game-box" id="gameBox"></div>
+                <p id="game-msg" style="margin-top: 10px; font-weight: 600; color: var(--accent);"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script>
+        // COUNTDOWN TIMER
+        function updateTimer() {
+            const birthday = new Date('March 10, 2026 00:00:00').getTime();
+            const now = new Date().getTime();
+            const gap = birthday - now;
+
+            if (gap <= 0) {
+                document.getElementById('timer').innerHTML = "<h2 style='color:#ff007f'>THE DAY IS HERE! 🎂</h2>";
+                document.getElementById('main-name').innerText = "Happy Birthday Narmada!";
+                return;
+            }
+
+            const h = Math.floor((gap / (1000 * 60 * 60)) % 24);
+            const m = Math.floor((gap / 1000 / 60) % 60);
+            const s = Math.floor((gap / 1000) % 60);
+
+            document.getElementById('h').innerText = h < 10 ? '0'+h : h;
+            document.getElementById('m').innerText = m < 10 ? '0'+m : m;
+            document.getElementById('s').innerText = s < 10 ? '0'+s : s;
+        }
+        setInterval(updateTimer, 1000);
+        updateTimer();
+
+        // CELEBRATION LOGIC
+        function startCelebration() {
+            // 1. Fireworks!
+            var end = Date.now() + (3 * 1000);
+            (function frame() {
+                confetti({ particleCount: 3, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#ff007f', '#7a00ff'] });
+                confetti({ particleCount: 3, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#ff007f', '#7a00ff'] });
+                if (Date.now() < end) requestAnimationFrame(frame);
+            }());
+
+            // 2. Reveal Text
+            document.getElementById('intro').style.display = 'none';
+            document.getElementById('actionBtn').style.display = 'none';
+            document.getElementById('wish-content').style.display = 'block';
+            document.getElementById('game-section').style.display = 'block';
+
+            initGame();
+        }
+
+        // MINI GAME LOGIC
+        const traits = ["Irreplaceable", "Purest Soul", "Bestie 4 Life", "My Lucky Charm", "True Support", "One in a Million"];
+        function initGame() {
+            const box = document.getElementById('gameBox');
+            setInterval(() => {
+                const h = document.createElement('div');
+                h.className = 'memory-heart';
+                h.innerHTML = '💖';
+                h.style.left = Math.random() * 90 + '%';
+                h.style.top = Math.random() * 80 + '%';
+                h.onclick = () => {
+                    document.getElementById('game-msg').innerText = "You are: " + traits[Math.floor(Math.random()*traits.length)];
+                    h.remove();
+                    confetti({ particleCount: 10, spread: 20 });
+                };
+                box.appendChild(h);
+                setTimeout(() => h.remove(), 2000);
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
